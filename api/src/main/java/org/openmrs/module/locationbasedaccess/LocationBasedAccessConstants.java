@@ -33,4 +33,9 @@ public class LocationBasedAccessConstants {
     public static final String VISIT_END_RESTRICTION_GLOBAL_PROPERTY_NAME = "locationbasedaccess.access.visitEnd";
     public static final String END_VISITS_AT_ANY_LOCATION_PRIVILEGE = "End Visits At Any Location";
 
+    /** "false" lets lab orders be worked on from any session location; anything else enforces the order's location. */
+    public static final String LAB_ORDER_FULFILLMENT_RESTRICTION_GLOBAL_PROPERTY_NAME =
+            "locationbasedaccess.access.labOrderFulfillment";
+    public static final String FULFILL_LAB_ORDERS_AT_ANY_LOCATION_PRIVILEGE = "Fulfill Lab Orders At Any Location";
+
 }

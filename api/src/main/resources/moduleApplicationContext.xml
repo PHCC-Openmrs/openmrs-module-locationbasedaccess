@@ -11,4 +11,7 @@
 	<bean id="locationBasedAccessVisitEndLocationInterceptor"
 		  class="org.openmrs.module.locationbasedaccess.aop.interceptor.VisitEndLocationInterceptor"/>
 
+	<bean id="locationBasedAccessLabOrderLocationInterceptor"
+		  class="org.openmrs.module.locationbasedaccess.aop.interceptor.LabOrderLocationInterceptor"/>
+
 </beans>
