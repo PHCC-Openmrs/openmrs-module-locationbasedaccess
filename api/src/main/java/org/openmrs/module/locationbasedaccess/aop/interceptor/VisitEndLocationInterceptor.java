@@ -10,19 +10,12 @@
 package org.openmrs.module.locationbasedaccess.aop.interceptor;
 
 import java.io.Serializable;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.hibernate.EmptyInterceptor;
 import org.hibernate.Hibernate;
-import org.hibernate.SessionFactory;
-import org.hibernate.jdbc.Work;
 import org.hibernate.type.Type;
 import org.openmrs.Location;
 import org.openmrs.User;
@@ -49,7 +42,7 @@ import org.openmrs.module.locationbasedaccess.LocationBasedAccessConstants;
  * <p>
  * Nothing here may use the Hibernate session through OpenMRS services: this runs in the middle of a
  * flush. The privilege check is in-memory (role privileges are eager) and the global property is read
- * over plain JDBC on the session's connection, which does not trigger a flush.
+ * through {@link FlushTimeQuery}, over plain JDBC, which does not trigger a flush.
  */
 public class VisitEndLocationInterceptor extends EmptyInterceptor {
 
@@ -110,26 +103,7 @@ public class VisitEndLocationInterceptor extends EmptyInterceptor {
 
     protected boolean isRestrictionEnabled() {
         try {
-            List<SessionFactory> factories = Context.getRegisteredComponents(SessionFactory.class);
-            final String[] value = new String[1];
-            factories.get(0).getCurrentSession().doWork(new Work() {
-                @Override
-                public void execute(Connection connection) throws SQLException {
-                    PreparedStatement statement = connection.prepareStatement(
-                            "select property_value from global_property where property = ?");
-                    try {
-                        statement.setString(1, LocationBasedAccessConstants.VISIT_END_RESTRICTION_GLOBAL_PROPERTY_NAME);
-                        ResultSet resultSet = statement.executeQuery();
-                        if (resultSet.next()) {
-                            value[0] = resultSet.getString(1);
-                        }
-                        resultSet.close();
-                    } finally {
-                        statement.close();
-                    }
-                }
-            });
-            return !"false".equalsIgnoreCase(StringUtils.trim(value[0]));
+            return FlushTimeQuery.isRestrictionEnabled(LocationBasedAccessConstants.VISIT_END_RESTRICTION_GLOBAL_PROPERTY_NAME);
         } catch (RuntimeException e) {
             log.warn("Could not read " + LocationBasedAccessConstants.VISIT_END_RESTRICTION_GLOBAL_PROPERTY_NAME
                     + "; enforcing the visit-end location rule", e);

@@ -56,6 +56,21 @@
 		</description>
 	</globalProperty>
 
+	<privilege>
+		<name>Fulfill Lab Orders At Any Location</name>
+		<description>Able to pick up, reject or enter results for a lab order placed at a location other than the current session location</description>
+	</privilege>
+
+	<globalProperty>
+		<property>locationbasedaccess.access.labOrderFulfillment</property>
+		<defaultValue>true</defaultValue>
+		<description>
+			When true, a lab order can only be picked up, rejected or have its results entered or approved from a
+			session logged in at the location the order was placed at (super users, daemon tasks and holders of
+			"Fulfill Lab Orders At Any Location" are exempt). Set to false to turn the rule off.
+		</description>
+	</globalProperty>
+
 	<!-- Maps hibernate file's, if present -->
 	<mappingFiles>
 				
